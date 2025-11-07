@@ -1,0 +1,41 @@
+<ion-list>
+  <ion-list-header>
+    <ion-label>Courses</ion-label>
+  </ion-list-header>
+
+  <ion-item *ngFor="let course of courses">
+    <ion-label>
+      <h2>{{ course.name }}</h2>
+      <p>{{ course.durationHours }}h</p>
+    </ion-label>
+    <ion-button slot="end" color="danger" fill="clear" (click)="delete(course.id)">
+      <ion-icon name="trash-outline"></ion-icon>
+    </ion-button>
+  </ion-item>
+</ion-list>
+
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Add New Course</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <form (ngSubmit)="add()" #courseForm="ngForm">
+      <ion-item>
+        <ion-label position="stacked">Name</ion-label>
+        <ion-input [(ngModel)]="newCourse.name" name="name" required></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Description</ion-label>
+        <ion-input [(ngModel)]="newCourse.description" name="description" required></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Duration (hours)</ion-label>
+        <ion-input type="number" [(ngModel)]="newCourse.durationHours" name="duration" required></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" [disabled]="courseForm.invalid">Add</ion-button>
+    </form>
+  </ion-card-content>
+</ion-card>
