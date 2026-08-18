@@ -1,59 +1,68 @@
-# CourseManagerClient
+# Course Manager Client
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+A modern Angular + TypeScript client for managing courses through a REST API. This repository is the frontend half of the Course Manager portfolio project and demonstrates component-based UI development, typed API integration, forms, testing, and CI.
 
-## Development server
+## Highlights
 
-To start a local development server, run:
+- Angular 20 with standalone application configuration
+- TypeScript-first component and service design
+- REST integration with the ASP.NET Core Course Manager API
+- Course listing and management workflows
+- Unit-test scaffolding with Jasmine/Karma
+- Automated build/test workflow with GitHub Actions
+- Ionic UI packages available for responsive/mobile-oriented UI work
 
-```bash
-ng serve
+## Architecture
+
+```text
+src/app/
+├── components/     UI and feature components
+├── services/       HTTP/API integration
+├── app.config.ts   application providers
+├── app.routes.ts   route configuration
+└── app.ts           root application component
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The client keeps HTTP concerns in services and presentation/interaction concerns in components. This keeps API integration reusable and makes UI behavior easier to test and evolve.
 
-## Code scaffolding
+## Related backend
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The API is maintained separately:
 
-```bash
-ng generate component component-name
-```
+**Course Manager API:** https://github.com/IttyHo/CourseManager-server
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The backend uses ASP.NET Core, Entity Framework Core, SQL Server, explicit request/response contracts, validation, Swagger/OpenAPI, and CI.
 
-```bash
-ng generate --help
-```
+## Local development
 
-## Building
+### Prerequisites
 
-To build the project run:
+- Node.js 20+
+- npm
+- Angular CLI 20 (optional; npm scripts work without a global install)
+- Course Manager API running locally
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Install and run
 
 ```bash
-ng test
+npm ci
+npm start
 ```
 
-## Running end-to-end tests
+Then open `http://localhost:4200`.
 
-For end-to-end (e2e) testing, run:
+### Build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Test
 
-## Additional Resources
+```bash
+npm test
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Engineering focus
+
+This project is intentionally small enough to review quickly. The focus is on clear TypeScript, separation between UI and API access, maintainable Angular structure, and demonstrating end-to-end ownership alongside the companion .NET backend.
